@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyMate — Offline Study Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✳</span><span>StudyMate</span></div>
+      <div class="side-label">YOUR STUDY SPACE</div>
+      <div class="side-item active"><span>◫</span> Study assistant</div>
+      <div class="side-note">
+        <div class="note-icon">✦</div>
+        <strong>Simple. Focused. Helpful.</strong>
+        <p>An offline study helper for quick explanations and revision.</p>
+      </div>
+      <div class="sidebar-footer">Runs locally on your computer.</div>
+    </aside>
+
+    <section class="main-panel">
+      <header class="topbar">
+        <div><span class="status-dot"></span><span class="status-text">Offline assistant ready</span></div>
+        <span class="top-tag">NO API REQUIRED</span>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">✳</div>
+          <p class="eyebrow">YOUR PERSONAL STUDY PARTNER</p>
+          <h1>What are we<br><span>learning today?</span></h1>
+          <p class="welcome-copy">Get a quick explanation, make revision notes, or practise a topic.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Explain the OSI model"><span>↗</span> Explain a topic</button>
+            <button class="suggestion" data-mode="summarize" data-prompt="Paste your notes here:"><span>≡</span> Summarize notes</button>
+            <button class="suggestion" data-mode="quiz" data-prompt="Create a quiz on Python"><span>◇</span> Practise with a quiz</button>
+            <button class="suggestion" data-mode="plan" data-prompt="I need to study Computer Networks"><span>◷</span> Make a study plan</button>
+          </div>
+          <p class="topic-hint">Topics included: AI · Python · DBMS · OSI model · Data Structures · Algorithms</p>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+      </section>
+
+      <section class="composer-wrap">
+        <div class="mode-row">
+          <label for="mode">HELP ME</label>
+          <select id="mode">
+            <option value="explain">Understand a topic</option>
+            <option value="summarize">Summarize notes</option>
+            <option value="quiz">Create a quiz</option>
+            <option value="plan">Make a study plan</option>
+          </select>
+        </div>
+        <form id="chatForm" class="composer">
+          <textarea id="messageInput" rows="1" placeholder="Ask StudyMate anything..." required></textarea>
+          <button id="sendButton" type="submit" aria-label="Send message">↑</button>
+        </form>
+        <p class="disclaimer">This is a simple rule-based assistant, not a full generative AI model.</p>
+      </section>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
